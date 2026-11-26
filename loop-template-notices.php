@@ -1,7 +1,9 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
+if (!tib_portal_resource_allowed()) { return; }
 $notice_id = get_the_ID();
-$is_pinned = has_term('pinned', 'notice_type', $notice_id);
+$notice_types = wp_get_object_terms($notice_id, 'notice_type', array('fields'=>'slugs'));
+$is_pinned = !is_wp_error($notice_types) && in_array('pinned', $notice_types, true);
 ?>
 <article id="post-<?php echo esc_attr($notice_id); ?>" <?php post_class('l-post-list__item--staff-notice tib-notice' . ($is_pinned ? ' tib-notice--pinned' : '')); ?>>
     <?php if ($is_pinned) : ?>

@@ -83,7 +83,8 @@ function tib_portal_resource_data($id) {
     $labels = array('document'=>'Document', 'website'=>'Website', 'image'=>'Image');
     $metadata = array();
     foreach (array('document_type', 'provision', 'audience') as $taxonomy) {
-        $terms = get_the_terms($id, $taxonomy);
+        // Avoid empty per-object relationship caches primed by denied visitor lookups.
+        $terms = wp_get_object_terms($id, $taxonomy);
         if (!is_wp_error($terms) && $terms) { foreach ($terms as $term) { $metadata[] = $term->name; } }
     }
     return array('id'=>(int) $id, 'title'=>wp_strip_all_tags(get_the_title($id)), 'description'=>(string) get_field('short_description', $id),
@@ -152,8 +153,10 @@ function tib_portal_resource_card($id, $heading = 'h3', $single = false) {
 function tib_portal_resource_listing($id) {
     $map = array('session-document'=>array('staff/documents', 'Session documents'), 'resource'=>array('staff/staff-resorces', 'Associates Resources'),
         'policy'=>array('staff/policies', 'Policies'), 'contract'=>array('staff/contracts', 'Contracts'));
+    if (!tib_portal_resource_allowed()) { return array('url'=>home_url('/staff/'), 'title'=>'Associates Portal'); }
+    $types = wp_get_object_terms($id, 'document_type', array('fields'=>'slugs'));
     foreach ($map as $term=>$listing) {
-        if (has_term($term, 'document_type', $id)) {
+        if (!is_wp_error($types) && in_array($term, $types, true)) {
             $page = get_page_by_path($listing[0]);
             if ($page) { return array('url'=>get_permalink($page), 'title'=>$listing[1]); }
         }
