@@ -755,3 +755,11 @@ require_once get_stylesheet_directory() . '/functions/tib-portal-resources.php';
 require_once get_stylesheet_directory() . '/functions/tib-portal-pagination.php';
 
 require_once get_stylesheet_directory() . '/functions/tib-portal-search.php';
+
+// Refresh the directly served child stylesheet after deployments, without changing cache settings.
+add_filter('style_loader_src', static function ($src, $handle) {
+    if ($handle === 'avia-style') {
+        return add_query_arg('ver', (string) filemtime(get_stylesheet_directory() . '/style.css'), $src);
+    }
+    return $src;
+}, 20, 2);
