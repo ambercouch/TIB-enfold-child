@@ -258,7 +258,7 @@ if( function_exists('acf_add_local_field_group') ):
                 'instructions' => 'Upload a document if applicable.',
                 'required' => 0,
                 'return_format' => 'url', // You can use 'array' to get more details.
-                'mime_types' => 'pdf,doc,docx', // Restrict to document types
+                'mime_types' => 'pdf,doc,docx,jpg,jpeg,png,gif,webp,avif', // Documents and browser-supported raster images
             ),
             array(
                 'key' => 'field_document_link',
@@ -749,3 +749,9 @@ add_action('wp_enqueue_scripts', 'enqueue_limit_primary_issues_script');
 
 require_once (get_stylesheet_directory() . '/functions/tib-10to8-admin.php');
 require_once (get_stylesheet_directory() . '/functions/tib-10to8.php');
+
+require_once get_stylesheet_directory() . '/functions/tib-portal-resources.php';
+
+require_once get_stylesheet_directory() . '/functions/tib-portal-pagination.php';
+
+require_once get_stylesheet_directory() . '/functions/tib-portal-search.php';

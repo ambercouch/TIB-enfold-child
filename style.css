@@ -1136,6 +1136,153 @@ body#top #wrap_all .all_colors .widgettitle {
     color: white;
     display: block
 }
+/* Ordinary document lists share the spacing of grouped session documents. */
+.l-provision-documents:has(> .resource__document){
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+.l-provision-documents > .resource__document{
+    min-width: 0;
+}
+.l-provision-documents > .resource__document > .c-document{
+    width: 100%;
+    box-sizing: border-box;
+}
+.l-provision-documents > .resource__document .c-document__footer{
+    flex-wrap: wrap;
+}
+@media only screen and (max-width: 767px){
+    .l-provision-documents:has(> .resource__document){
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Shared staff-portal resource cards and document detail pages. */
+.c-document.tib-resource-card{
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+    padding: 24px;
+    border: 1px solid #cbdce5;
+    border-radius: 8px;
+    background: #f0f6f9;
+    color: #243d4b;
+    overflow-wrap: anywhere;
+}
+#top .tib-resource-heading{
+    background: transparent;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+}
+.tib-resource-symbol{
+    display: inline-flex;
+    flex: 0 0 auto;
+    padding: 10px;
+    border-radius: 6px;
+    background: #dceaf1;
+    color: #254f72;
+}
+.tib-resource-icon{ width: 26px; height: 26px; display: block; font-size: 26px; line-height: 1; text-align: center; }
+#top .tib-resource-heading .c-document__title{
+    margin: 0;
+    min-width: 0;
+    color: #243d4b;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.tib-resource-meta{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    color: #465f6e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+#top .tib-resource-meta li{ margin: 0; padding: 0; list-style: none; }
+.tib-resource-card .c-document__body{ margin: 0; }
+.tib-resource-card .c-document__body p{ margin: 0 0 12px; color: inherit; }
+.tib-resource-card .c-document__body > :last-child{ margin-bottom: 0; }
+.tib-resource-card-bottom{ margin-top: auto; }
+.c-document__footer.tib-resource-actions{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+#top .tib-resource-actions a{
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 10px 14px;
+    min-height: 44px;
+    border: 1px solid #2c5d88;
+    border-radius: 4px;
+    background: #2c5d88;
+    color: #fff;
+    line-height: 1.5;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+#top .tib-resource-actions a:hover{ background: #214867; border-color: #214867; text-decoration: underline; }
+#top .tib-resource-actions a.tib-resource-more{ color: #254f72; background: #fff; }
+#top .tib-resource-actions a:focus-visible,
+#top .tib-resource-back:focus-visible,
+#top .tib-resource-content a:focus-visible{
+    outline: 3px solid #a85b00;
+    outline-offset: 4px;
+}
+.tib-resource-status{ margin: 12px 0 0; color: #465f6e; font-size: 14px; }
+.c-resource > .resource__document:has(> .tib-resource-card){
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+#top .tib-resource-page{ text-align: left; }
+#top .tib-resource-page-heading{ background: transparent; padding: 0; margin: 0 0 30px; }
+.tib-resource-page-heading nav{ margin-top: 16px; }
+.tib-resource-layout{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: start; margin-bottom: 40px; }
+.tib-resource-layout--with-content{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.tib-resource-layout > *{ min-width: 0; }
+.tib-resource-layout:not(.tib-resource-layout--with-content) > .tib-resource-card{ max-width: 720px; }
+#top .tib-resource-page h1{ margin: 0; text-align: left; font-size: clamp(26px, 3vw, 38px); line-height: 1.25; overflow-wrap: anywhere; }
+.tib-resource-back{ display: inline-block; text-decoration: underline; }
+.tib-resource-summary{ font-size: 18px; line-height: 1.6; }
+.tib-resource-content{ max-width: 75ch; }
+.tib-resource-content:empty{ display: none; }
+.tib-resource-content a{ overflow-wrap: anywhere; }
+.tib-resource-summary > :first-child,
+.tib-resource-content > :first-child{ margin-top: 0; }
+.tib-resource-summary > :last-child,
+.tib-resource-content > :last-child{ margin-bottom: 0; }
+.tib-resource-preview{ margin: 0; max-width: 100%; }
+.tib-resource-preview img{ display: block; width: auto; max-width: 100%; height: auto; border: 1px solid #cbdce5; }
+.tib-resource-preview img[hidden],
+.tib-resource-preview figcaption[hidden]{ display: none; }
+.tib-resource-preview figcaption{ padding: 16px; background: #fff; }
+@media only screen and (max-width: 767px){
+    .c-resource > .resource__document:has(> .tib-resource-card){ grid-template-columns: minmax(0, 1fr); }
+    .c-document.tib-resource-card{ padding: 20px; }
+    .tib-resource-layout--with-content{ grid-template-columns: minmax(0, 1fr); }
+    .tib-resource-symbol{ padding: 8px; }
+    .tib-resource-icon{ width: 22px; height: 22px; }
+}
+
 #nav_menu-4{
     margin-top: 20px
 }
@@ -1869,7 +2016,65 @@ button:hover {
 }
 
 
-/* Booking and navigation updates: 4 November 2026. */
+/* Site presentation for AC Custom Loop's reusable progressive lists. */
+.tib-load-more-resources .acclsc-load-more__items{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px; }
+.tib-load-more-resources .resource__document{ min-width:0; display:flex; }
+.acclsc-load-more__controls{ margin-top:24px; }
+#top .acclsc-load-more__button{ padding:12px 20px; min-height:44px; border:1px solid #2c5d88; border-radius:4px; background:#2c5d88; color:#fff; font:inherit; cursor:pointer; }
+#top .acclsc-load-more__button:focus-visible{ outline:3px solid #a85b00; outline-offset:4px; }
+#top .acclsc-load-more__button:disabled{ opacity:.65; cursor:wait; }
+#top .acclsc-load-more__button[hidden]{ display:none; }
+.acclsc-load-more__status{ margin:12px 0 0; }
+@media only screen and (max-width:767px){ .tib-load-more-resources .acclsc-load-more__items{ grid-template-columns:minmax(0,1fr); } }
+
+/* Associates notices: separate pinned highlights and the existing progressive latest list. */
+.tib-notices{ margin-top:30px; }
+#top .tib-notices > h2{ margin-bottom:24px; }
+#top .tib-notices-pinned{ padding:24px; border:1px solid #9ab8cb; border-left:5px solid #2c5d88; border-radius:8px; background:#e8f1f7; margin-bottom:36px; }
+#top .tib-notices h3{ margin:0 0 22px; color:#173b53; text-align:left; font-size:24px; }
+.tib-pinned-items{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+#top .tib-notice{ padding:24px; margin:0 0 18px; border:1px solid #cbdce5; border-radius:8px; background:#fff; color:#243d4b; min-width:0; overflow-wrap:anywhere; }
+#top .tib-pinned-items .tib-notice{ margin:0; box-shadow:0 3px 10px rgba(23,59,83,.07); }
+#top .tib-notice .c-staff-notice__header{ padding:0; margin:0 0 16px; background:transparent; }
+#top .tib-notice .c-staff-notice__heading{ margin:0; font-size:21px; line-height:1.4; font-weight:700; text-align:left; }
+#top .tib-notice .c-staff-notice__link{ color:#254f72; text-decoration:none; }
+#top .tib-notice .c-staff-notice__link:hover{ text-decoration:underline; }
+#top .tib-notice-pin{ display:inline-flex; align-items:center; gap:7px; margin:0 0 16px; padding:5px 10px; background:#fff1c9; color:#65480a; border-radius:20px; font-size:13px; font-weight:700; }
+#top .tib-notice-date{ margin:0 0 12px; color:#516879; font-size:13px; }
+.tib-notice-summary{ line-height:1.65; }
+.tib-notice-summary p:first-child{ margin-top:0; }
+.tib-notice-summary p:last-child{ margin-bottom:18px; }
+.tib-notice-image{ display:block; margin-bottom:18px; background:#f0f6f9; }
+.tib-notice-image img{ display:block; width:100%; height:180px; object-fit:contain; }
+#top .tib-notice-more{ display:inline-block; color:#254f72; padding:5px 0; font-weight:600; text-decoration:underline; }
+#top .tib-notice a:focus-visible{ outline:3px solid #a85b00; outline-offset:4px; }
+@media only screen and (max-width:767px){ .tib-pinned-items{ grid-template-columns:minmax(0,1fr); } #top .tib-notices-pinned{ padding:18px; } #top .tib-notice{ padding:20px; } }
+
+#top .tib-portal-title{ text-transform:none; text-align:left; font-size:clamp(30px,3vw,38px); line-height:1.25; margin:0 0 20px; }
+
+/* Homepage-only document search: a quiet disclosure beneath the introduction. */
+.tib-portal-search{ margin:20px 0 24px; padding:0; border:0; background:transparent; color:#243d4b; max-width:680px; }
+#top .tib-portal-search__subtitle{ margin:0 0 2px; font-size:13px; font-weight:600; color:#516879; }
+.tib-portal-search__row{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.tib-portal-search__prompt{ font-size:15px; color:#254f72; flex:0 0 auto; }
+.tib-portal-search__field{ flex:1 1 auto; min-width:0; }
+#top .tib-portal-search__field[hidden]{ display:none; }
+#top .tib-portal-search__toggle{ flex:0 0 44px; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; margin:0; padding:0; border:0; border-radius:4px; background:transparent; color:#254f72; cursor:pointer; }
+#top .tib-portal-search__toggle:hover{ background:#edf3f7; color:#173b53; }
+.tib-portal-search__close-icon,.tib-portal-search[data-open=true] .tib-portal-search__open-icon{ display:none; }
+.tib-portal-search[data-open=true] .tib-portal-search__close-icon{ display:block; }
+#top .tib-portal-search__hint{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+#top #tib-portal-search-input{ box-sizing:border-box; width:100%; min-height:44px; padding:12px 14px; margin:0; border:1px solid #7698b1; border-radius:4px; background:#fff; color:#243d4b; font:inherit; }
+#top #tib-portal-search-results{ margin:10px 0 0; padding:0; list-style:none; border:1px solid #9ab8cb; border-radius:4px; background:#fff; overflow:hidden; }
+#top #tib-portal-search-results[hidden]{ display:none; }
+#top #tib-portal-search-results li{ margin:0; padding:0; list-style:none; }
+#top .tib-portal-search__option{ display:block; padding:13px 14px; min-height:44px; box-sizing:border-box; color:#254f72; text-decoration:none; line-height:1.5; overflow-wrap:anywhere; border-bottom:1px solid #dce8ef; }
+#top #tib-portal-search-results li:last-child a{ border-bottom:0; }
+#top .tib-portal-search__option:hover,#top .tib-portal-search__option[aria-selected=true]{ background:#dceaf1; color:#173b53; text-decoration:underline; }
+#top .tib-portal-search__toggle:focus-visible,#top #tib-portal-search-input:focus-visible{ outline:3px solid #a85b00; outline-offset:3px; }
+#top .tib-portal-search__status{ margin:12px 0 0; font-size:14px; color:#465f6e; }
+#top .tib-portal-search__status:empty{ display:none; }
+@media only screen and (max-width:600px){ .tib-portal-search[data-open=true] .tib-portal-search__prompt{ display:none; } }
 
 /* Keep the existing booking link beside search when the navigation collapses. */
 @media only screen and (max-width:1160px){
